@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowDown, ArrowRight, ArrowUpRight, AudioLines, BadgeCheck, CheckCircle2, CircleHelp, Download, FileVideo2, Gauge, Globe2, LockKeyhole, Play, ShieldCheck, Smartphone, Sparkles, Video } from 'lucide-react';
 import DownloadTool from '@/components/download-tool';
+import GlassCard from '@/components/glass-card';
 import FAQAccordion from '@/components/faq-accordion';
 import AdSlot from '@/components/ad-slot';
 import Reveal from '@/components/reveal';
@@ -89,12 +90,12 @@ export default function HomePage() {
       <div className="container-shell">
         <div className="mx-auto max-w-3xl text-center"><p className="eyebrow">Everything you need</p><h2 className="mt-4 font-display text-3xl font-bold leading-tight tracking-[-.05em] text-white sm:text-5xl">A better way to download TikTok videos.</h2><p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-zinc-400 sm:text-base">One clean downloader for video, audio, and everyday devices. No extra software or confusing workflow.</p></div>
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {features.map((feature, index) => <Reveal key={feature.tag} delay={(index % 3) * .06}><article className="feature-card group relative h-full overflow-hidden rounded-[25px] p-6 sm:p-7">
+          {features.map((feature, index) => <Reveal key={feature.tag} delay={(index % 3) * .06}><GlassCard variant="medium" className="feature-card group relative h-full overflow-hidden rounded-[25px] p-6 sm:p-7">
             <div className="feature-card-glow absolute -right-16 -top-16 h-44 w-44 rounded-full blur-3xl" />
             <div className="relative flex items-center justify-between"><span className="feature-icon grid h-12 w-12 place-items-center rounded-2xl"><feature.icon size={22}/></span><span className="feature-tag rounded-full px-2.5 py-1 text-[9px] font-extrabold tracking-[.16em]">{feature.tag}</span></div>
             <h3 className="relative mt-8 font-display text-xl font-bold tracking-tight text-white">{feature.title}</h3><p className="relative mt-3 text-sm leading-7 text-zinc-400">{feature.text}</p>
             <div className="feature-rule relative mt-7 h-px w-full" />
-          </article></Reveal>)}
+          </GlassCard></Reveal>)}
         </div>
       </div>
     </section>

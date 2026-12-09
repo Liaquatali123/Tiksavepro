@@ -1,4 +1,7 @@
+'use client';
+
 import Link from 'next/link';
+import { useEffect, useState } from 'react';
 import { ArrowUpRight, Download, Play } from 'lucide-react';
 import MobileNav from '@/components/mobile-nav';
 
@@ -10,7 +13,16 @@ const links = [
 ];
 
 export default function SiteHeader() {
-  return <header className="site-header sticky top-0 z-40">
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const updateScrollState = () => setScrolled(window.scrollY > 18);
+    updateScrollState();
+    window.addEventListener('scroll', updateScrollState, { passive: true });
+    return () => window.removeEventListener('scroll', updateScrollState);
+  }, []);
+
+  return <header className={`site-header sticky top-0 z-40 ${scrolled ? 'is-scrolled' : 'is-at-top'}`}>
     <div className="container-shell flex h-[72px] items-center justify-between gap-4">
       <Link href="/" aria-label="TikSave Pro home" className="brand-mark inline-flex items-center gap-3 rounded-lg">
         <span className="brand-symbol grid h-10 w-10 place-items-center rounded-[14px]"><span className="relative"><Play size={17} fill="currentColor" strokeWidth={1.5}/><Download size={10} className="absolute -bottom-2 -right-2 rounded-full bg-[#111722]"/></span></span>
