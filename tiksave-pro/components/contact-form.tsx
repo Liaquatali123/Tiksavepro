@@ -70,7 +70,7 @@ export default function ContactForm({ contactEmail }: { contactEmail: string }) 
           required
           maxLength={120}
           autoComplete="name"
-          className="min-h-12 w-full rounded-xl border border-white/10 bg-zinc-950/70 px-4 text-white placeholder:text-zinc-600"
+          className="input-shell min-h-12 w-full rounded-xl border border-white/10 bg-zinc-950/70 px-4 text-white placeholder:text-zinc-600 focus:outline-none"
           placeholder="Your name"
         />
       </div>
@@ -113,7 +113,7 @@ export default function ContactForm({ contactEmail }: { contactEmail: string }) 
           minLength={20}
           maxLength={5000}
           rows={6}
-          className="w-full resize-y rounded-xl border border-white/10 bg-zinc-950/70 px-4 py-3 text-white placeholder:text-zinc-600"
+          className="input-shell w-full resize-y rounded-xl border border-white/10 bg-zinc-950/70 px-4 py-3 text-white placeholder:text-zinc-600 focus:outline-none"
           placeholder="Share the details. Please do not include passwords or private account links."
         />
       </div>
