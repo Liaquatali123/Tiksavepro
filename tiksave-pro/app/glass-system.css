@@ -150,3 +150,11 @@ body::before {
   body::before, .hero-orb { animation: none !important; }
   .site-header { transition: none !important; }
 }
+
+/* Three reusable glass elevation tiers */
+.glass-card { position: relative; isolation: isolate; border: 1px solid var(--glass-edge); transition: border-color .28s ease, box-shadow .28s ease, transform .28s cubic-bezier(.2,.8,.2,1), filter .28s ease; }
+.glass-tier-light { background: rgba(18, 29, 45, .48); -webkit-backdrop-filter: blur(30px) saturate(145%); backdrop-filter: blur(30px) saturate(145%); }
+.glass-tier-medium { background: linear-gradient(145deg, rgba(24, 38, 58, .78), rgba(9, 15, 27, .76)); -webkit-backdrop-filter: blur(22px) saturate(150%); backdrop-filter: blur(22px) saturate(150%); box-shadow: 0 20px 60px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.11); }
+.glass-tier-heavy { background: rgba(17, 27, 43, .92); -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%); box-shadow: 0 26px 76px rgba(0,0,0,.38), 0 0 28px rgba(103,244,237,.08), inset 0 1px 0 rgba(255,255,255,.18); }
+.glass-card:hover { border-color: var(--glass-edge-bright); filter: brightness(1.045); }
+@media (max-width: 640px) { .glass-tier-light, .glass-tier-medium, .glass-tier-heavy { -webkit-backdrop-filter: blur(15px) saturate(140%); backdrop-filter: blur(15px) saturate(140%); } }
