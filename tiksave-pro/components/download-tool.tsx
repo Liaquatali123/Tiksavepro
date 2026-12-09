@@ -121,13 +121,13 @@ export default function DownloadTool() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-3xl">
-      <form onSubmit={fetchVideo} className="glass flex flex-col gap-2 rounded-[22px] p-2 shadow-glow sm:flex-row sm:items-center">
+    <div id="download-tool" className="mx-auto w-full max-w-3xl scroll-mt-28">
+      <form onSubmit={fetchVideo} aria-busy={busy} className="download-panel glass flex flex-col gap-2 rounded-[24px] p-2.5 sm:flex-row sm:items-center">
         <label htmlFor="tiktok-url" className="sr-only">Public TikTok video URL</label>
         <input id="tiktok-url" type="url" inputMode="url" autoComplete="url"
           placeholder="Paste a public TikTok video link here…" value={url}
           onChange={(e) => setUrl(e.target.value)} aria-describedby="url-help"
-          className="min-h-12 min-w-0 flex-1 bg-transparent px-4 text-base text-white placeholder:text-zinc-500 focus:outline-none" />
+          className="input-shell min-h-12 min-w-0 flex-1 rounded-xl bg-transparent px-4 text-base text-white placeholder:text-zinc-500 focus:outline-none" />
         {url && <button type="button" onClick={() => { setUrl(''); setResult(null); }}
           aria-label="Clear link" className="grid h-11 w-11 shrink-0 place-items-center rounded-xl text-zinc-400 transition hover:bg-white/10 hover:text-white"><X size={18} /></button>}
         <button type="button" onClick={pasteLink}
@@ -145,7 +145,7 @@ export default function DownloadTool() {
         {result && (
           <motion.section key={result.id} initial={{ opacity: 0, y: reduceMotion ? 0 : 16 }}
             animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: reduceMotion ? 0 : 0.28 }} aria-label="Video download options"
+            transition={{ duration: reduceMotion ? 0 : 0.28 }} aria-label="Video download options" aria-live="polite"
             className="glass mt-7 overflow-hidden rounded-3xl text-left">
             <div className="grid gap-0 md:grid-cols-[220px_1fr]">
               <div className="relative min-h-56 bg-zinc-800 md:min-h-full">
