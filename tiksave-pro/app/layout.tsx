@@ -24,8 +24,8 @@ export const metadata: Metadata = {
   verification: { google: 'tF8DoT3xFvCGRBa3q2V2HqRw4haxB-THtyFn946WUMg' },
   other: { 'google-adsense-account': 'ca-pub-4355330129692598' },
 };
-export const viewport: Viewport = { themeColor: '#080c14', width: 'device-width', initialScale: 1 };
+export const viewport: Viewport = { themeColor: '#f4f5ff', width: 'device-width', initialScale: 1 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en" className={`${inter.variable} ${jakarta.variable}`}><body><Script id="google-adsense" async strategy="beforeInteractive" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4355330129692598" crossOrigin="anonymous" /><a href="#main-content" className="skip-link">Skip to content</a><SiteHeader /><main id="main-content"><PageMotion>{children}</PageMotion></main><SiteFooter /><Toaster theme="dark" position="top-center" closeButton richColors /></body></html>;
+  return <html lang="en" className={`${inter.variable} ${jakarta.variable}`}><body><Script id="google-adsense" async strategy="beforeInteractive" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4355330129692598" crossOrigin="anonymous" /><a href="#main-content" className="skip-link">Skip to content</a><SiteHeader /><main id="main-content"><PageMotion>{children}</PageMotion></main><SiteFooter /><Toaster theme="light" position="top-center" closeButton richColors /></body></html>;
 }
