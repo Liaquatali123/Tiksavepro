@@ -1,26 +1,25 @@
 import Link from 'next/link';
-import { Archive, ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Download, Play } from 'lucide-react';
 import MobileNav from '@/components/mobile-nav';
 
 const links = [
-  { href: '/#audio', label: 'Features' },
-  { href: '/blog', label: 'Creator Blog' },
-  { href: '/#how-it-works', label: 'How It Works' },
+  { href: '/#features', label: 'Features' },
+  { href: '/#how-it-works', label: 'How it works' },
+  { href: '/blog', label: 'Guides' },
+  { href: '/about', label: 'About' },
 ];
 
 export default function SiteHeader() {
   return <header className="site-header sticky top-0 z-40">
-    <div className="container-shell flex h-[68px] items-center justify-between gap-4">
-      <Link href="/" aria-label="TikSave Pro home" className="inline-flex items-center gap-2.5 rounded-lg focus-visible:outline-offset-4">
-        <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-cyan-300 to-rose-500 text-zinc-950 shadow-[0_0_24px_rgba(103,237,242,.18)]"><Archive size={19} strokeWidth={2.5} /></span>
-        <span className="font-display text-lg font-extrabold tracking-tight">TikSave <span className="text-cyan-300">Pro</span></span>
+    <div className="container-shell flex h-[72px] items-center justify-between gap-4">
+      <Link href="/" aria-label="TikSave Pro home" className="brand-mark inline-flex items-center gap-3 rounded-lg">
+        <span className="brand-symbol grid h-10 w-10 place-items-center rounded-[14px]"><span className="relative"><Play size={17} fill="currentColor" strokeWidth={1.5}/><Download size={10} className="absolute -bottom-2 -right-2 rounded-full bg-[#111722]"/></span></span>
+        <span className="font-display text-[19px] font-extrabold tracking-[-.04em] text-white">TikSave<span className="brand-accent">Pro</span><span className="mt-[-2px] block text-[8px] font-bold uppercase tracking-[.22em] text-zinc-500">TikTok video downloader</span></span>
       </Link>
-      <nav aria-label="Main navigation" className="hidden items-center gap-8 md:flex">
-        {links.map(link => <Link key={link.href} href={link.href} className="nav-link text-sm font-medium">{link.label}</Link>)}
+      <nav aria-label="Main navigation" className="hidden items-center gap-8 lg:flex">
+        {links.map(link => <Link key={link.href} href={link.href} className="nav-link text-[13px] font-semibold">{link.label}</Link>)}
       </nav>
-      <div className="hidden md:block">
-        <Link href="/#download-tool" className="gradient-button inline-flex min-h-10 items-center gap-2 rounded-xl px-4 text-sm">Save a video <ArrowUpRight size={15} /></Link>
-      </div>
+      <div className="hidden lg:block"><Link href="/#download-tool" className="header-cta inline-flex min-h-11 items-center gap-2 rounded-xl px-4 text-[13px] font-bold"><Download size={15}/> Download video <ArrowUpRight size={14}/></Link></div>
       <MobileNav />
     </div>
   </header>;
