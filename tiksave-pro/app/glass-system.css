@@ -246,3 +246,45 @@ body .final-cta p { color:#596080; }
   to { opacity:1; transform:translateY(0) scale(1); }
 }
 @media(prefers-reduced-motion:reduce) { .mobile-menu { animation:none; } }
+
+
+/* Mobile readability hotfix: keep feature cards genuinely light on every browser. */
+@media (prefers-color-scheme: dark) {
+  html { color-scheme: light !important; }
+}
+#features article.feature-card,
+#features article.feature-card.glass-card,
+body #features article.feature-card {
+  color: #25264b !important;
+  background: linear-gradient(145deg, rgba(255,255,255,.96), rgba(246,248,255,.91)) !important;
+  border: 1px solid rgba(255,255,255,.98) !important;
+  box-shadow: 0 18px 48px rgba(77,86,145,.13), inset 0 1px 0 #fff !important;
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  backdrop-filter: blur(18px) saturate(145%);
+}
+#features article.feature-card h3,
+body #features article.feature-card h3,
+#features article.feature-card h3.text-white {
+  color: #25264b !important;
+  opacity: 1 !important;
+  -webkit-text-fill-color: #25264b !important;
+}
+#features article.feature-card p,
+body #features article.feature-card p {
+  color: #505979 !important;
+  opacity: 1 !important;
+  -webkit-text-fill-color: #505979 !important;
+}
+#features article.feature-card .feature-tag {
+  color: #554bc4 !important;
+  background: rgba(235,232,255,.96) !important;
+  border-color: rgba(105,92,255,.18) !important;
+}
+@media (max-width: 640px) {
+  #features article.feature-card,
+  body #features article.feature-card {
+    background: linear-gradient(145deg, rgba(255,255,255,.98), rgba(247,249,255,.94)) !important;
+    -webkit-backdrop-filter: blur(12px) saturate(135%);
+    backdrop-filter: blur(12px) saturate(135%);
+  }
+}
