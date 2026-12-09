@@ -4,6 +4,7 @@ import { AudioLines, BookmarkCheck, CheckCircle2, ClipboardPaste, CloudDownload,
 import DownloadTool from '@/components/download-tool';
 import FAQAccordion from '@/components/faq-accordion';
 import AdSlot from '@/components/ad-slot';
+import Reveal from '@/components/reveal';
 import { faqs } from '@/lib/faqs';
 import { absoluteUrl, SITE_DESCRIPTION, SITE_NAME } from '@/lib/site';
 
@@ -40,7 +41,7 @@ export default function HomePage() {
       <div className="container-shell grid items-center gap-12 lg:grid-cols-[1.1fr_.9fr] lg:gap-8">
         <div>
           <div className="eyebrow inline-flex items-center gap-2 rounded-full border border-cyan-200/20 bg-cyan-200/5 px-3 py-1.5"><Sparkles size={14} /> Creator backup studio</div>
-          <h1 className="mt-6 max-w-[760px] font-display text-4xl font-extrabold leading-[1.08] tracking-[-.045em] text-white sm:text-5xl lg:text-[3.75rem]">Archive Your TikTok Creations in <span className="gradient-text">Crystal-Clear HD</span></h1>
+          <h1 className="hero-title mt-6 max-w-[760px] font-display text-4xl font-extrabold leading-[1.08] tracking-[-.045em] text-white sm:text-5xl lg:text-[3.75rem]">Archive Your TikTok Creations in <span className="gradient-text">Crystal-Clear HD</span></h1>
           <p className="mt-5 max-w-[620px] text-base leading-7 text-zinc-300 sm:text-lg">A fast, browser-first way to make a personal copy of your public creator work. Check available video and audio files, then save them directly to your device—no watermark option when the source supports it.</p>
           <div className="mt-7 flex flex-wrap gap-x-5 gap-y-2 text-sm text-zinc-400"><span className="inline-flex items-center gap-2"><CheckCircle2 size={16} className="text-cyan-300" /> No TikTok password</span><span className="inline-flex items-center gap-2"><CheckCircle2 size={16} className="text-cyan-300" /> Public links only</span><span className="inline-flex items-center gap-2"><CheckCircle2 size={16} className="text-cyan-300" /> Creator-first use</span></div>
         </div>
@@ -68,12 +69,12 @@ export default function HomePage() {
 
     <section id="how-it-works" className="section-space border-y border-white/[.06] bg-zinc-900/25">
       <div className="container-shell"><div className="mx-auto max-w-2xl text-center"><p className="eyebrow">A simple, careful process</p><h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">Three steps to a calmer archive</h2><p className="mt-4 text-zinc-400">A downloadable copy helps with continuity. Your original footage and editable project files are still the most dependable master archive.</p></div>
-        <div className="mt-12 grid gap-5 md:grid-cols-3">{steps.map((step, index) => <article key={step.number} className="glass relative rounded-2xl p-6"><div className="flex items-center justify-between"><span className="grid h-12 w-12 place-items-center rounded-2xl bg-white/[.06] text-cyan-200"><step.icon size={22} /></span><span className="font-display text-3xl font-extrabold text-white/10">{step.number}</span></div><h3 className="mt-6 font-display text-lg font-bold text-white">{step.title}</h3><p className="mt-2 text-sm leading-6 text-zinc-400">{step.text}</p>{index < 2 && <MoveRight aria-hidden="true" size={17} className="absolute -right-3 top-11 z-10 hidden text-zinc-600 md:block" />}</article>)}</div>
+        <div className="mt-12 grid gap-5 md:grid-cols-3">{steps.map((step, index) => <Reveal key={step.number} delay={index * 0.07}><article className="glass living-card relative rounded-2xl p-6"><div className="flex items-center justify-between"><span className="grid h-12 w-12 place-items-center rounded-2xl bg-white/[.06] text-cyan-200"><step.icon size={22} /></span><span className="font-display text-3xl font-extrabold text-white/10">{step.number}</span></div><h3 className="mt-6 font-display text-lg font-bold text-white">{step.title}</h3><p className="mt-2 text-sm leading-6 text-zinc-400">{step.text}</p>{index < 2 && <MoveRight aria-hidden="true" size={17} className="absolute -right-3 top-11 z-10 hidden text-zinc-600 md:block" />}</article>)}</div>
       </div>
     </section>
 
     <section id="audio" className="section-space"><div className="container-shell"><div className="grid items-end gap-6 md:grid-cols-[1fr_auto]"><div><p className="eyebrow">Built around creative continuity</p><h2 className="mt-3 max-w-2xl font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">Useful tools for the work behind the post</h2><p className="mt-4 max-w-2xl text-zinc-400">Save a reference copy, keep track of exports, and make your next production session easier to pick up.</p></div><Link href="/blog" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-cyan-200 hover:text-white">Read creator guides <MoveRight size={16} /></Link></div>
-      <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{features.map(feature => <article key={feature.title} className="glass rounded-2xl p-6 transition hover:-translate-y-0.5 hover:border-white/20"><span className="grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-cyan-300/15 to-rose-400/15 text-cyan-200"><feature.icon size={21} /></span><h3 className="mt-5 font-display text-lg font-bold text-zinc-100">{feature.title}</h3><p className="mt-2 text-sm leading-6 text-zinc-400">{feature.text}</p></article>)}</div>
+      <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{features.map(feature => <Reveal key={feature.title} delay={(features.indexOf(feature) % 3) * 0.07}><article className="glass living-card rounded-2xl p-6"><span className="grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-cyan-300/15 to-rose-400/15 text-cyan-200"><feature.icon size={21} /></span><h3 className="mt-5 font-display text-lg font-bold text-zinc-100">{feature.title}</h3><p className="mt-2 text-sm leading-6 text-zinc-400">{feature.text}</p></article></Reveal>)}</div>
     </div></section>
 
     <section className="container-shell pb-8"><AdSlot size="rectangle" /></section>
