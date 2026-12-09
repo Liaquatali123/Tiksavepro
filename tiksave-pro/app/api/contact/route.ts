@@ -6,18 +6,54 @@ export const runtime = 'nodejs';
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const clean = (value: unknown, max: number) => (typeof value === 'string' ? value.trim().slice(0, max) : '');
 
+async function readLimitedBody(request: NextRequest, maxBytes: number): Promise<string | null> {
+  if (!request.body) return '';
+  const reader = request.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      total += value.byteLength;
+      if (total > maxBytes) {
+        await reader.cancel();
+        return null;
+      }
+      chunks.push(value);
+    }
+  } finally {
+    reader.releaseLock();
+  }
+  const merged = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) { merged.set(chunk, offset); offset += chunk.byteLength; }
+  return new TextDecoder().decode(merged);
+}
+
+
 export async function POST(request: NextRequest) {
   if (isRateLimited(`contact:${clientKey(request)}`, 5, 60 * 60_000)) {
     return NextResponse.json({ error: 'Too many messages from this network. Please try again later.' }, { status: 429 });
   }
-  const contentLength = Number(request.headers.get('content-length') || 0);
-  if (contentLength > 12_000) {
-    return NextResponse.json({ error: 'Message is too large.' }, { status: 413 });
+  const contentType = request.headers.get('content-type') || '';
+  if (!contentType.toLowerCase().startsWith('application/json')) {
+    return NextResponse.json({ error: 'Content-Type must be application/json.' }, { status: 415 });
+  }
+  const origin = request.headers.get('origin');
+  if (origin) {
+    try {
+      if (new URL(origin).origin !== request.nextUrl.origin) {
+        return NextResponse.json({ error: 'Cross-origin requests are not allowed.' }, { status: 403 });
+      }
+    } catch {
+      return NextResponse.json({ error: 'Invalid request origin.' }, { status: 403 });
+    }
   }
   let input: Record<string, unknown>;
   try {
-    const raw = await request.text();
-    if (raw.length > 12_000) {
+    const raw = await readLimitedBody(request, 12_000);
+    if (raw === null) {
       return NextResponse.json({ error: 'Message is too large.' }, { status: 413 });
     }
     const parsed: unknown = JSON.parse(raw);
