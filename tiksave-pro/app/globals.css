@@ -400,3 +400,32 @@ body::after {
   body::before, .hero-orb, .tool-halo, .live-dot::after { animation: none !important; }
   .feature-card, .step-card { transition: none !important; }
 }
+
+
+/* Mobile navigation sizing, focus and stacking correction */
+.mobile-menu-button {
+  width: 42px;
+  height: 42px;
+  color: #e9fcff;
+  border: 1px solid rgba(147,241,255,.22);
+  background: linear-gradient(145deg, rgba(103,244,237,.13), rgba(139,131,255,.12), rgba(255,102,142,.10));
+  box-shadow: 0 7px 22px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.13);
+  -webkit-tap-highlight-color: transparent;
+}
+.mobile-menu-button:active { transform: scale(.96); }
+.mobile-menu-button:focus-visible,
+.mobile-menu-link:focus-visible {
+  outline: 2px solid rgba(103,244,237,.85);
+  outline-offset: 3px;
+}
+.mobile-menu-backdrop { touch-action: manipulation; }
+.mobile-menu {
+  z-index: 60;
+  border-color: rgba(164,236,255,.24);
+  background: linear-gradient(145deg, rgba(15,24,39,.98), rgba(8,13,24,.97));
+  box-shadow: 0 24px 70px rgba(0,0,0,.48), 0 0 32px rgba(103,244,237,.08), inset 0 1px 0 rgba(255,255,255,.10);
+}
+.mobile-menu-link { min-height: 44px; }
+@media (max-width: 640px) {
+  .mobile-menu-button { width: 42px; height: 42px; }
+}
