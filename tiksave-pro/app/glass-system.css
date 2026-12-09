@@ -188,3 +188,61 @@ body .download-panel .text-zinc-500 { color:#858aa5 !important; }
   body::before,.hero-orb,.tool-halo,.live-dot::after { animation:none !important; }
   .site-header,.feature-card,.step-card,.living-icon { transition:none !important; }
 }
+
+
+/* Final contrast pass: explicit readable text on the light glass surfaces. */
+body .text-white:not(.gradient-button):not(.header-cta):not(.mobile-menu-button) { color:#25264b !important; }
+body .text-zinc-100, body .text-zinc-200, body .text-zinc-300 { color:#515777 !important; }
+body .text-zinc-400 { color:#626987 !important; }
+body .text-zinc-500 { color:#737b9a !important; }
+body .text-cyan-100, body .text-cyan-200, body .text-cyan-300 { color:#5d52bd !important; }
+body .text-cyan-200\/70 { color:#7166bd !important; }
+body .text-rose-200 { color:#bd4e79 !important; }
+body .gradient-button, body .header-cta { color:#fff !important; }
+body .gradient-button svg, body .header-cta svg { color:currentColor !important; }
+body .brand-mark { color:#25264b; }
+body .brand-mark .text-white { color:#25264b !important; }
+body .download-panel .input-shell { color:#25264b !important; }
+body .download-panel .input-shell::placeholder { color:#737b9a !important; opacity:1; }
+body .download-panel button:not(.gradient-button) { color:#515777; }
+body .mobile-menu { color:#303455; border:1px solid rgba(255,255,255,.96); background:rgba(255,255,255,.97); }
+body .mobile-menu-link { color:#3f4569 !important; }
+body .mobile-menu-link:hover, body .mobile-menu-link:focus-visible { color:#5549cf !important; background:rgba(105,92,255,.09); }
+body .site-footer .footer-link { color:#596080; }
+body .site-footer .footer-link:hover { color:#5549cf; }
+body .site-footer .text-white { color:#25264b !important; }
+body .tool-float .text-zinc-200 { color:#515777 !important; }
+body .download-panel .text-white { color:#25264b !important; }
+body .download-panel .bg-black\/75 .text-white,
+body .download-panel .text-white\/80 { color:#fff !important; }
+body .gradient-text, body .hero-gradient { -webkit-text-fill-color:transparent; }
+body .feature-card, body .step-card, body .faq-shell { color:#303455; }
+body .feature-card p, body .step-card p, body .faq-shell p { color:#626987; }
+body .final-cta { color:#303455; }
+body .final-cta p { color:#596080; }
+
+/* Compact mobile menu: fixed-size trigger, bounded panel, reliable dismiss. */
+.mobile-nav-root { display:flex; align-items:center; }
+.mobile-menu-button {
+  width:42px !important; min-width:42px !important; max-width:42px !important;
+  height:42px !important; min-height:42px !important; max-height:42px !important;
+  padding:0 !important; flex:0 0 42px !important; overflow:hidden;
+  transform:none !important; border-radius:14px;
+}
+.mobile-menu-button:active { transform:scale(.96) !important; }
+.mobile-menu-backdrop { position:fixed; inset:0; z-index:40; background:rgba(39,43,75,.16); backdrop-filter:blur(3px); -webkit-backdrop-filter:blur(3px); }
+.mobile-menu {
+  position:absolute; top:calc(100% + 10px); right:0; z-index:60;
+  width:min(19rem,calc(100vw - 28px)); max-height:min(70dvh,28rem);
+  overflow-y:auto; overscroll-behavior:contain; padding:9px;
+  border-radius:20px; transform-origin:top right;
+  box-shadow:0 24px 65px rgba(83,91,145,.20),inset 0 1px 0 #fff;
+  animation:mobile-menu-in .18s ease-out both;
+}
+.mobile-menu-link { min-height:44px; padding:10px 14px; border-radius:12px; }
+.mobile-menu .gradient-button { min-height:44px; margin-top:5px; }
+@keyframes mobile-menu-in {
+  from { opacity:0; transform:translateY(-6px) scale(.97); }
+  to { opacity:1; transform:translateY(0) scale(1); }
+}
+@media(prefers-reduced-motion:reduce) { .mobile-menu { animation:none; } }
