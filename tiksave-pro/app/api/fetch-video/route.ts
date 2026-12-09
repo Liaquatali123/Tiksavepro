@@ -1,8 +1,36 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { isTikTokPageUrl } from '@/lib/utils';
+import { clientKey, isRateLimited } from '@/lib/rate-limit';
+
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
+
+
+async function readLimitedBody(request: NextRequest, maxBytes: number): Promise<string | null> {
+  if (!request.body) return '';
+  const reader = request.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      total += value.byteLength;
+      if (total > maxBytes) {
+        await reader.cancel();
+        return null;
+      }
+      chunks.push(value);
+    }
+  } finally {
+    reader.releaseLock();
+  }
+  const merged = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) { merged.set(chunk, offset); offset += chunk.byteLength; }
+  return new TextDecoder().decode(merged);
+}
 
 function text(value: unknown): string {
   return typeof value === 'string' || typeof value === 'number' ? String(value) : '';
@@ -68,13 +96,28 @@ function normalizePayload(payload: unknown) {
 }
 
 export async function POST(request: NextRequest) {
-  const contentLength = Number(request.headers.get('content-length') || 0);
-  if (contentLength > 4096) return NextResponse.json({ error: 'Request is too large.' }, { status: 413 });
+  if (isRateLimited(`fetch-video:${clientKey(request)}`, 10, 60_000)) {
+    return NextResponse.json({ error: 'Too many requests. Please wait before trying again.' }, { status: 429 });
+  }
+  const contentType = request.headers.get('content-type') || '';
+  if (!contentType.toLowerCase().startsWith('application/json')) {
+    return NextResponse.json({ error: 'Content-Type must be application/json.' }, { status: 415 });
+  }
+  const origin = request.headers.get('origin');
+  if (origin) {
+    try {
+      if (new URL(origin).origin !== request.nextUrl.origin) {
+        return NextResponse.json({ error: 'Cross-origin requests are not allowed.' }, { status: 403 });
+      }
+    } catch {
+      return NextResponse.json({ error: 'Invalid request origin.' }, { status: 403 });
+    }
+  }
 
   let body: { url?: unknown };
   try {
-    const raw = await request.text();
-    if (raw.length > 4096) return NextResponse.json({ error: 'Request is too large.' }, { status: 413 });
+    const raw = await readLimitedBody(request, 4096);
+    if (raw === null) return NextResponse.json({ error: 'Request is too large.' }, { status: 413 });
     const parsed: unknown = JSON.parse(raw);
     if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
       return NextResponse.json({ error: 'Send a valid JSON body.' }, { status: 400 });
