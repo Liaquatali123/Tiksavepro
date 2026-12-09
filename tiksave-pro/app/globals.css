@@ -141,5 +141,3 @@ button { color: inherit; }
   .living-card, .living-icon { transition: none !important; }
 }
 
-/* Fail-safe: Framer Motion must never leave server-rendered content hidden before hydration. */
-main [style*="opacity:0"] { opacity: 1 !important; }
