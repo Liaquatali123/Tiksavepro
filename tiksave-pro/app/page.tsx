@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { AudioLines, BookmarkCheck, CheckCircle2, ClipboardPaste, CloudDownload, FileVideo2, FolderSync, Gauge, LockKeyhole, MoveRight, ShieldCheck, Sparkles, WandSparkles } from 'lucide-react';
+import { ArrowDown, ArrowRight, AudioLines, BadgeCheck, Check, CheckCircle2, CloudDownload, FileVideo2, Fingerprint, FolderOpen, Gauge, LockKeyhole, MoveUpRight, Play, ScanLine, ShieldCheck, Sparkles, WandSparkles, Workflow } from 'lucide-react';
 import DownloadTool from '@/components/download-tool';
 import FAQAccordion from '@/components/faq-accordion';
 import AdSlot from '@/components/ad-slot';
@@ -16,17 +16,17 @@ export const metadata: Metadata = {
 };
 
 const features = [
-  { icon: FileVideo2, title: 'A second copy of your work', text: 'Keep an exported version close for review, repurposing, or a future edit—alongside your original project files.' },
-  { icon: Gauge, title: 'A clear, quick workflow', text: 'Paste a public post link, check the returned creator details, then choose an available video or audio format.' },
-  { icon: AudioLines, title: 'Video and audio options', text: 'When the source provider makes them available, choose an HD file, a standard video, or an audio-only copy.' },
-  { icon: LockKeyhole, title: 'No account needed here', text: 'The tool does not ask for your TikTok password or private account access. Only public post URLs are supported.' },
-  { icon: BookmarkCheck, title: 'Made for personal archives', text: 'Build a tidy personal copy of work you own or have permission to save, without turning it into a public repost.' },
-  { icon: ShieldCheck, title: 'Rights-first by design', text: 'A download option is not a license. Copyright, music, privacy, and platform rules still apply to every file.' },
+  { icon: FileVideo2, number: '01', title: 'HD video archive', text: 'Save a high-quality copy of your own public creator posts when the source provider offers an HD file.', tone: 'cyan' },
+  { icon: AudioLines, number: '02', title: 'Audio, separated', text: 'Keep an audio-only reference for editing, review, or your own production archive when available.', tone: 'pink' },
+  { icon: Gauge, number: '03', title: 'No-fuss workflow', text: 'One public link, a clear preview, and the available formats. No confusing multi-step setup.', tone: 'violet' },
+  { icon: Fingerprint, number: '04', title: 'Privacy-minded', text: 'No TikTok password or private account login is requested. Public post URLs only.', tone: 'blue' },
+  { icon: FolderOpen, number: '05', title: 'Your archive, your files', text: 'Downloads go through your browser. TikSave Pro does not create a personal media library.', tone: 'amber' },
+  { icon: ShieldCheck, number: '06', title: 'Rights-aware', text: 'Designed for work you own or have permission to save. A download is not a license to repost.', tone: 'green' },
 ];
 const steps = [
-  { number: '01', icon: ClipboardPaste, title: 'Copy a public link', text: 'Open a public post you created or are allowed to archive, then copy its share URL.' },
-  { number: '02', icon: WandSparkles, title: 'Review the match', text: 'Paste the URL and fetch. Check the creator, caption, and thumbnail before you continue.' },
-  { number: '03', icon: CloudDownload, title: 'Save your own copy', text: 'Choose an available video or audio option and file it with your original project assets.' },
+  { n: '01', title: 'Drop your link', text: 'Copy a public TikTok post URL and paste it into the archive field.' },
+  { n: '02', title: 'Check the preview', text: 'Review the creator and post details so you know you have the right video.' },
+  { n: '03', title: 'Choose your file', text: 'Pick an available video or audio format and save it directly to your device.' },
 ];
 
 const webApplicationJsonLd = {
@@ -36,52 +36,105 @@ const faqJsonLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEn
 
 export default function HomePage() {
   return <>
-    <section className="relative isolate overflow-hidden pb-16 pt-16 sm:pt-24 lg:pb-24 lg:pt-28">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"><div className="absolute -left-48 top-10 h-[420px] w-[420px] rounded-full bg-cyan-400/10 blur-[120px]" /><div className="absolute -right-48 top-0 h-[460px] w-[460px] rounded-full bg-rose-500/10 blur-[135px]" /><div className="absolute inset-x-0 top-0 -z-10 h-full bg-[radial-gradient(ellipse_at_top,rgba(255,255,255,.045),transparent_55%)]" /></div>
-      <div className="container-shell grid items-center gap-12 lg:grid-cols-[1.1fr_.9fr] lg:gap-8">
-        <div>
-          <div className="eyebrow inline-flex items-center gap-2 rounded-full border border-cyan-200/20 bg-cyan-200/5 px-3 py-1.5"><Sparkles size={14} /> Creator backup studio</div>
-          <h1 className="hero-title mt-6 max-w-[760px] font-display text-4xl font-extrabold leading-[1.08] tracking-[-.045em] text-white sm:text-5xl lg:text-[3.75rem]">Archive Your TikTok Creations in <span className="gradient-text">Crystal-Clear HD</span></h1>
-          <p className="mt-5 max-w-[620px] text-base leading-7 text-zinc-300 sm:text-lg">A fast, browser-first way to make a personal copy of your public creator work. Check available video and audio files, then save them directly to your device—no watermark option when the source supports it.</p>
-          <div className="mt-7 flex flex-wrap gap-x-5 gap-y-2 text-sm text-zinc-400"><span className="inline-flex items-center gap-2"><CheckCircle2 size={16} className="text-cyan-300" /> No TikTok password</span><span className="inline-flex items-center gap-2"><CheckCircle2 size={16} className="text-cyan-300" /> Public links only</span><span className="inline-flex items-center gap-2"><CheckCircle2 size={16} className="text-cyan-300" /> Creator-first use</span></div>
-        </div>
-        <div className="relative mx-auto w-full max-w-[500px] lg:mr-0" aria-label="Preview of a creator archive card">
-          <div className="absolute -inset-4 rounded-[34px] bg-gradient-to-br from-cyan-400/10 to-rose-500/10 blur-2xl" />
-          <div className="glass relative rotate-[1deg] rounded-[28px] p-4 shadow-2xl sm:p-5">
-            <div className="flex items-center justify-between border-b border-white/10 pb-4"><div className="flex items-center gap-2"><span className="h-2 w-2 rounded-full bg-emerald-400" /><span className="text-xs font-semibold uppercase tracking-[.16em] text-zinc-400">Archive preview</span></div><span className="rounded-full border border-cyan-200/20 bg-cyan-200/5 px-2.5 py-1 text-[11px] font-semibold text-cyan-100">READY TO FILE</span></div>
-            <div className="relative mt-4 overflow-hidden rounded-2xl border border-white/10 bg-[#101317]">
-              <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_25%_30%,rgba(0,242,254,.33),transparent_35%),radial-gradient(ellipse_at_82%_72%,rgba(255,0,80,.3),transparent_38%),linear-gradient(135deg,#12151a,#242029_58%,#121317)]" />
-              <div className="relative flex aspect-[1.75/1] items-center justify-center overflow-hidden">
-                <div className="absolute left-[17%] top-[12%] h-32 w-20 rotate-[-13deg] rounded-[18px] border border-white/15 bg-zinc-900/60 shadow-2xl backdrop-blur-sm sm:h-40 sm:w-24"><div className="absolute inset-x-2 top-3 h-1 rounded-full bg-white/20" /><div className="absolute bottom-3 left-2 right-2 h-10 rounded-xl bg-gradient-to-br from-cyan-300/40 to-cyan-900/30" /></div>
-                <div className="absolute right-[17%] top-[12%] h-32 w-20 rotate-[12deg] rounded-[18px] border border-white/15 bg-zinc-900/60 shadow-2xl backdrop-blur-sm sm:h-40 sm:w-24"><div className="absolute inset-x-2 top-3 h-1 rounded-full bg-white/20" /><div className="absolute bottom-3 left-2 right-2 h-10 rounded-xl bg-gradient-to-br from-rose-300/40 to-rose-900/30" /></div>
-                <div className="relative grid h-24 w-24 place-items-center rounded-[30px] border border-white/20 bg-zinc-900/70 shadow-[0_0_80px_rgba(0,242,254,.19)] backdrop-blur-xl"><div className="grid h-14 w-14 place-items-center rounded-2xl bg-gradient-to-br from-cyan-300 to-rose-500 text-zinc-950"><FolderSync size={29} strokeWidth={1.8} /></div><div className="absolute -bottom-2 -right-2 grid h-8 w-8 place-items-center rounded-full border-4 border-zinc-900 bg-emerald-400 text-zinc-950"><CheckCircle2 size={16} strokeWidth={3} /></div></div>
-              </div>
-            </div>
-            <div className="mt-4 flex items-center justify-between gap-4"><div><p className="font-display text-sm font-bold text-white">Creator archive / 2026</p><p className="mt-1 text-xs text-zinc-500">Originals, exports, and notes in one place</p></div><div className="flex -space-x-2"><span className="h-8 w-8 rounded-full border-2 border-zinc-900 bg-gradient-to-br from-cyan-300 to-blue-700" /><span className="h-8 w-8 rounded-full border-2 border-zinc-900 bg-gradient-to-br from-rose-300 to-rose-700" /><span className="grid h-8 w-8 place-items-center rounded-full border-2 border-zinc-900 bg-zinc-700 text-[10px] font-semibold">+1</span></div></div>
+    <section className="relative isolate overflow-hidden border-b border-white/[.07]">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+        <div className="absolute left-1/2 top-[-26rem] h-[54rem] w-[70rem] -translate-x-1/2 rounded-full bg-cyan-400/[.11] blur-[130px]" />
+        <div className="absolute -left-56 top-64 h-[34rem] w-[34rem] rounded-full bg-blue-600/[.13] blur-[120px]" />
+        <div className="absolute -right-56 top-80 h-[34rem] w-[34rem] rounded-full bg-rose-500/[.12] blur-[120px]" />
+        <div className="absolute inset-0 opacity-[.16] [background-image:linear-gradient(rgba(255,255,255,.08)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.08)_1px,transparent_1px)] [background-size:64px_64px] [mask-image:linear-gradient(to_bottom,black,transparent_88%)]" />
+      </div>
+
+      <div className="container-shell relative pb-20 pt-16 sm:pb-28 sm:pt-24 lg:pt-28">
+        <div className="mx-auto max-w-5xl text-center">
+          <div className="mx-auto inline-flex items-center gap-2 rounded-full border border-cyan-200/20 bg-cyan-200/[.07] px-4 py-2 text-[11px] font-bold uppercase tracking-[.2em] text-cyan-100 shadow-[0_0_35px_rgba(34,211,238,.09)]">
+            <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyan-300 opacity-60" /><span className="relative inline-flex h-2 w-2 rounded-full bg-cyan-300" /></span>
+            Creator archive · Free to use
           </div>
-          <div className="glass absolute -bottom-7 -left-5 hidden items-center gap-3 rounded-2xl px-4 py-3 shadow-xl sm:flex"><div className="grid h-9 w-9 place-items-center rounded-xl bg-cyan-300/10 text-cyan-200"><ShieldCheck size={18} /></div><div><p className="text-xs font-semibold text-white">Rights-aware workflow</p><p className="text-[11px] text-zinc-500">Save work you own or may use</p></div></div>
+          <h1 className="mx-auto mt-8 max-w-5xl font-display text-[clamp(2.8rem,8vw,6.6rem)] font-extrabold leading-[.98] tracking-[-.065em] text-white">
+            Your videos.<br className="hidden sm:block" /> <span className="bg-gradient-to-r from-cyan-200 via-sky-300 to-rose-300 bg-clip-text text-transparent">Your archive.</span>
+          </h1>
+          <p className="mx-auto mt-7 max-w-2xl text-base leading-7 text-zinc-300 sm:text-lg sm:leading-8">
+            Keep a clean copy of the TikTok creations you own. Preview the post, choose an available format, and save it straight to your device.
+          </p>
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-xs font-medium text-zinc-400 sm:text-sm">
+            <span className="inline-flex items-center gap-2"><CheckCircle2 size={16} className="text-cyan-300" /> No TikTok login</span>
+            <span className="inline-flex items-center gap-2"><CheckCircle2 size={16} className="text-cyan-300" /> Public links only</span>
+            <span className="inline-flex items-center gap-2"><CheckCircle2 size={16} className="text-cyan-300" /> Browser downloads</span>
+          </div>
+        </div>
+
+        <div className="relative mx-auto mt-14 max-w-4xl sm:mt-16">
+          <div className="absolute -inset-[1px] rounded-[30px] bg-gradient-to-r from-cyan-300/60 via-blue-400/25 to-rose-400/60 opacity-70 blur-[1px]" />
+          <div className="relative rounded-[29px] border border-white/10 bg-[#0b0f18]/90 p-3 shadow-[0_30px_100px_rgba(0,0,0,.55),0_0_70px_rgba(34,211,238,.08)] backdrop-blur-2xl sm:p-6">
+            <div className="mb-4 flex items-center justify-between px-1 sm:px-2">
+              <div className="flex items-center gap-2.5"><span className="grid h-8 w-8 place-items-center rounded-xl bg-cyan-300/10 text-cyan-200"><ScanLine size={17} /></span><div className="text-left"><p className="text-xs font-bold tracking-wide text-white">VIDEO ARCHIVE</p><p className="text-[10px] text-zinc-500">Paste a public post URL to begin</p></div></div>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-300/15 bg-emerald-300/[.06] px-2.5 py-1 text-[10px] font-semibold text-emerald-200"><span className="h-1.5 w-1.5 rounded-full bg-emerald-300" /> READY</span>
+            </div>
+            <DownloadTool />
+            <div className="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 border-t border-white/[.07] pt-4 text-[10px] font-medium uppercase tracking-[.12em] text-zinc-600">
+              <span className="inline-flex items-center gap-1.5"><LockKeyhole size={12} /> No account access</span><span className="inline-flex items-center gap-1.5"><CloudDownload size={12} /> Direct to device</span><span className="inline-flex items-center gap-1.5"><BadgeCheck size={12} /> Rights-first use</span>
+            </div>
+          </div>
+          <div className="pointer-events-none absolute -bottom-8 left-[8%] hidden h-16 w-16 rounded-2xl border border-cyan-200/15 bg-cyan-200/[.05] shadow-[0_0_45px_rgba(34,211,238,.12)] backdrop-blur-xl sm:block" />
+          <div className="pointer-events-none absolute -right-5 top-16 hidden h-24 w-24 rounded-full border border-rose-200/10 bg-rose-300/[.04] blur-[1px] sm:block" />
+        </div>
+        <p className="mx-auto mt-8 max-w-2xl text-center text-[11px] leading-5 text-zinc-600">Only archive content you created or are authorized to save. Media is processed by a third-party provider; TikSave Pro does not store a personal media library.</p>
+        <div className="mt-12 flex justify-center"><a href="#capabilities" className="group inline-flex items-center gap-2 text-xs font-semibold text-zinc-500 transition hover:text-cyan-200">Explore the toolkit <ArrowDown size={14} className="transition group-hover:translate-y-1" /></a></div>
+      </div>
+    </section>
+
+    <div className="container-shell py-7"><AdSlot size="leaderboard" /></div>
+
+    <section id="capabilities" className="section-space">
+      <div className="container-shell">
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div><p className="eyebrow">Everything in its place</p><h2 className="mt-4 max-w-2xl font-display text-3xl font-bold leading-tight tracking-[-.04em] text-white sm:text-5xl">A smarter home for<br className="hidden sm:block" /> your short-form work.</h2></div>
+          <p className="max-w-md text-sm leading-7 text-zinc-400">A focused utility, not another complicated creator dashboard. Just the tools you need to keep your own work close.</p>
+        </div>
+        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {features.map((feature, index) => <Reveal key={feature.number} delay={(index % 3) * .06}>
+            <article className="group relative h-full overflow-hidden rounded-[24px] border border-white/[.085] bg-gradient-to-br from-white/[.065] to-white/[.018] p-6 transition duration-300 hover:-translate-y-1 hover:border-cyan-200/25 hover:shadow-[0_22px_65px_rgba(0,0,0,.28)] sm:p-7">
+              <div className="absolute -right-12 -top-12 h-36 w-36 rounded-full bg-cyan-300/[.055] blur-3xl transition group-hover:bg-cyan-300/[.12]" />
+              <div className="relative flex items-center justify-between"><span className="grid h-12 w-12 place-items-center rounded-2xl border border-cyan-200/15 bg-cyan-200/[.07] text-cyan-200 transition group-hover:scale-105"><feature.icon size={22} /></span><span className="font-display text-4xl font-black tracking-[-.06em] text-white/[.08]">{feature.number}</span></div>
+              <h3 className="relative mt-9 font-display text-xl font-bold tracking-tight text-white">{feature.title}</h3><p className="relative mt-3 text-sm leading-7 text-zinc-400">{feature.text}</p>
+              <div className="relative mt-7 h-px w-full bg-gradient-to-r from-cyan-200/25 via-white/5 to-transparent" />
+            </article>
+          </Reveal>)}
         </div>
       </div>
-      <div className="container-shell mt-14 max-w-4xl text-center sm:mt-20"><DownloadTool /><p className="mx-auto mt-5 max-w-2xl text-xs leading-5 text-zinc-500">Media links are requested from a third-party processing provider. TikSave Pro does not store a personal media library. Only archive content you own or have permission to save.</p></div>
     </section>
 
-    <div className="container-shell pb-6"><AdSlot size="leaderboard" /></div>
-
-    <section id="how-it-works" className="section-space border-y border-white/[.06] bg-zinc-900/25">
-      <div className="container-shell"><div className="mx-auto max-w-2xl text-center"><p className="eyebrow">A simple, careful process</p><h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">Three steps to a calmer archive</h2><p className="mt-4 text-zinc-400">A downloadable copy helps with continuity. Your original footage and editable project files are still the most dependable master archive.</p></div>
-        <div className="mt-12 grid gap-5 md:grid-cols-3">{steps.map((step, index) => <Reveal key={step.number} delay={index * 0.07}><article className="glass living-card relative rounded-2xl p-6"><div className="flex items-center justify-between"><span className="grid h-12 w-12 place-items-center rounded-2xl bg-white/[.06] text-cyan-200"><step.icon size={22} /></span><span className="font-display text-3xl font-extrabold text-white/10">{step.number}</span></div><h3 className="mt-6 font-display text-lg font-bold text-white">{step.title}</h3><p className="mt-2 text-sm leading-6 text-zinc-400">{step.text}</p>{index < 2 && <MoveRight aria-hidden="true" size={17} className="absolute -right-3 top-11 z-10 hidden text-zinc-600 md:block" />}</article></Reveal>)}</div>
+    <section className="relative overflow-hidden border-y border-white/[.06] bg-[#0c1019]/80 py-20 sm:py-28">
+      <div aria-hidden="true" className="absolute left-1/2 top-0 h-72 w-[46rem] -translate-x-1/2 rounded-full bg-blue-500/[.09] blur-[110px]" />
+      <div className="container-shell relative">
+        <div className="mx-auto max-w-2xl text-center"><p className="eyebrow">Three steps. No clutter.</p><h2 className="mt-4 font-display text-3xl font-bold tracking-[-.04em] text-white sm:text-5xl">From link to local file.</h2><p className="mt-4 text-sm leading-7 text-zinc-400">A straightforward flow that keeps you in control of what gets saved.</p></div>
+        <div className="relative mt-14 grid gap-5 md:grid-cols-3">
+          <div aria-hidden="true" className="absolute left-[16%] right-[16%] top-8 hidden h-px bg-gradient-to-r from-cyan-300/0 via-cyan-200/30 to-rose-300/0 md:block" />
+          {steps.map((step, index) => <Reveal key={step.n} delay={index * .09}><article className="relative rounded-[24px] border border-white/[.08] bg-[#111722]/75 p-7 text-center shadow-[0_16px_55px_rgba(0,0,0,.18)] backdrop-blur-xl">
+            <span className="relative z-10 mx-auto grid h-16 w-16 place-items-center rounded-2xl border border-cyan-200/20 bg-[#101c29] font-display text-xl font-extrabold text-cyan-100 shadow-[0_0_35px_rgba(34,211,238,.10)]">{step.n}</span>
+            <h3 className="mt-7 font-display text-lg font-bold text-white">{step.title}</h3><p className="mt-3 text-sm leading-7 text-zinc-400">{step.text}</p>
+          </article></Reveal>)}
+        </div>
       </div>
     </section>
 
-    <section id="audio" className="section-space"><div className="container-shell"><div className="grid items-end gap-6 md:grid-cols-[1fr_auto]"><div><p className="eyebrow">Built around creative continuity</p><h2 className="mt-3 max-w-2xl font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">Useful tools for the work behind the post</h2><p className="mt-4 max-w-2xl text-zinc-400">Save a reference copy, keep track of exports, and make your next production session easier to pick up.</p></div><Link href="/blog" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-cyan-200 hover:text-white">Read creator guides <MoveRight size={16} /></Link></div>
-      <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{features.map(feature => <Reveal key={feature.title} delay={(features.indexOf(feature) % 3) * 0.07}><article className="glass living-card rounded-2xl p-6"><span className="grid h-11 w-11 place-items-center rounded-xl bg-gradient-to-br from-cyan-300/15 to-rose-400/15 text-cyan-200"><feature.icon size={21} /></span><h3 className="mt-5 font-display text-lg font-bold text-zinc-100">{feature.title}</h3><p className="mt-2 text-sm leading-6 text-zinc-400">{feature.text}</p></article></Reveal>)}</div>
-    </div></section>
+    <section className="container-shell py-8"><AdSlot size="rectangle" /></section>
 
-    <section className="container-shell pb-8"><AdSlot size="rectangle" /></section>
+    <section className="section-space">
+      <div className="container-shell">
+        <div className="grid gap-10 lg:grid-cols-[.8fr_1.2fr] lg:items-start">
+          <div><p className="eyebrow">Need a little clarity?</p><h2 className="mt-4 font-display text-3xl font-bold tracking-[-.04em] text-white sm:text-4xl">Questions, answered.</h2><p className="mt-4 max-w-sm text-sm leading-7 text-zinc-400">A few important details about formats, privacy, and using creator content responsibly.</p><Link href="/about" className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-cyan-200 transition hover:text-white">About TikSave Pro <ArrowRight size={16} /></Link></div>
+          <div className="rounded-[24px] border border-white/[.08] bg-white/[.025] p-3 sm:p-5"><FAQAccordion /></div>
+        </div>
+      </div>
+    </section>
 
-    <section className="section-space border-y border-white/[.06] bg-zinc-900/25"><div className="container-shell"><div className="mx-auto max-w-2xl text-center"><p className="eyebrow">Good to know</p><h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">Frequently asked questions</h2><p className="mt-4 text-zinc-400">Clear answers about eligibility, formats, storage, and creator rights.</p></div><div className="mx-auto mt-9 max-w-3xl"><FAQAccordion /></div></div></section>
-
-    <section className="section-space"><div className="container-shell"><div className="glass relative overflow-hidden rounded-[28px] px-6 py-10 sm:px-10 sm:py-14"><div className="absolute -right-20 -top-32 h-72 w-72 rounded-full bg-cyan-300/10 blur-[90px]" /><div className="relative flex flex-col items-start justify-between gap-6 md:flex-row md:items-center"><div><p className="eyebrow">Make the next session easier</p><h2 className="mt-3 max-w-xl font-display text-2xl font-bold text-white sm:text-3xl">Keep the files you need to keep creating.</h2><p className="mt-3 max-w-xl text-sm text-zinc-400">Browse practical guides to workflow, lighting, sound, editing, and responsible reuse.</p></div><Link href="/blog" className="gradient-button inline-flex min-h-12 items-center gap-2 rounded-xl px-5 text-sm">Visit the Creator Blog <MoveRight size={17} /></Link></div></div></div></section>
+    <section className="container-shell pb-20 sm:pb-28">
+      <div className="relative overflow-hidden rounded-[30px] border border-white/10 bg-[#101722] px-7 py-12 sm:px-12 sm:py-16">
+        <div className="absolute -right-20 -top-36 h-96 w-96 rounded-full bg-cyan-300/[.10] blur-[100px]" /><div className="absolute -bottom-40 left-1/3 h-80 w-80 rounded-full bg-rose-400/[.08] blur-[100px]" />
+        <div className="relative flex flex-col items-start justify-between gap-8 md:flex-row md:items-center"><div><p className="eyebrow">Keep creating</p><h2 className="mt-4 max-w-xl font-display text-3xl font-bold tracking-[-.04em] text-white sm:text-4xl">Your next edit starts with a good archive.</h2><p className="mt-4 max-w-lg text-sm leading-7 text-zinc-400">Explore practical guides for a more reliable short-form production workflow.</p></div><Link href="/blog" className="inline-flex min-h-12 items-center gap-3 rounded-xl bg-white px-5 text-sm font-bold text-zinc-950 transition hover:bg-cyan-100">Explore creator guides <MoveUpRight size={17} /></Link></div>
+      </div>
+    </section>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webApplicationJsonLd) }} />
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
   </>;
