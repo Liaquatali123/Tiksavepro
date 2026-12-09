@@ -6,6 +6,7 @@ import './globals.css';
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/lib/site';
 import SiteHeader from '@/components/site-header';
 import SiteFooter from '@/components/site-footer';
+import PageMotion from '@/components/page-motion';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
 const jakarta = Plus_Jakarta_Sans({ subsets: ['latin'], variable: '--font-jakarta', display: 'swap' });
@@ -25,5 +26,5 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: '#09090B', width: 'device-width', initialScale: 1 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en" className={`${inter.variable} ${jakarta.variable}`}><body><Script id="google-adsense" async strategy="beforeInteractive" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4355330129692598" crossOrigin="anonymous" /><a href="#main-content" className="skip-link">Skip to content</a><SiteHeader /><main id="main-content">{children}</main><SiteFooter /><Toaster theme="dark" position="top-center" closeButton richColors /></body></html>;
+  return <html lang="en" className={`${inter.variable} ${jakarta.variable}`}><body><Script id="google-adsense" async strategy="beforeInteractive" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4355330129692598" crossOrigin="anonymous" /><a href="#main-content" className="skip-link">Skip to content</a><SiteHeader /><main id="main-content"><PageMotion>{children}</PageMotion></main><SiteFooter /><Toaster theme="dark" position="top-center" closeButton richColors /></body></html>;
 }
